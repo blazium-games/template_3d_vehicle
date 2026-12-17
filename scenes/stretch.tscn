@@ -1,32 +1,70 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stretch_view.gd" id="1_view"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/car_taxi.gltf" id="2_taxi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="R10"]
+sky_top_color = Color(0.32, 0.5, 0.82, 1)
+sky_horizon_color = Color(0.86, 0.8, 0.82, 1)
+ground_bottom_color = Color(0.3, 0.36, 0.28, 1)
+ground_horizon_color = Color(0.86, 0.8, 0.82, 1)
+
+[sub_resource type="Sky" id="R11"]
+sky_material = SubResource("R10")
 
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+background_mode = 2
+sky = SubResource("R11")
+ambient_light_source = 3
+ambient_light_energy = 0.7
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.4
+fog_enabled = true
+fog_light_color = Color(0.86, 0.8, 0.82, 1)
+fog_density = 0.006
+fog_sky_affect = 0.25
 
 [sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
+size = Vector3(120, 0.2, 120)
+
 [sub_resource type="BoxShape3D" id="R3"]
-size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+size = Vector3(120, 0.2, 120)
+
+[sub_resource type="StandardMaterial3D" id="R5"]
+albedo_color = Color(0.42, 0.62, 0.3, 1)
+roughness = 0.95
 
 [node name="Follow" type="Node3D"]
+script = ExtResource("1_view")
+
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-38, 52, 0)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1.2
+shadow_enabled = true
+
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
+
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+transform = Transform3D(0.914789, -0.119213, 0.38594, 0, 0.955457, 0.295131, -0.403933, -0.269982, 0.874041, 3.4, 3.2, 8.2)
 current = true
+fov = 60.0
+
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
 [node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
 mesh = SubResource("R2")
+surface_material_override/0 = SubResource("R5")
+
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
+
 [node name="StretchCar" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 2)
-mesh = SubResource("R4")
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0.4, 2)
+
+[node name="CarArt" parent="StretchCar" instance=ExtResource("2_taxi")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, -0.229, 0)

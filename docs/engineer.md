@@ -10,6 +10,10 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/stretch.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
 - scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/hud.gd draws the fuel gauge, road meter, notices, and pause veil. The presenter calls show_rules and notice.
+- scripts/street_art.gd and scripts/walker_art.gd are decoration: KayKit road tiles, buildings, trees, and the rogue walker. RoadBed and Verge in opener.tscn hold the collision.
+- scripts/stretch_view.gd dresses scenes/stretch.tscn and shows the end-of-road banner.
+- assets/ holds the CC0 art, sound, and font. assets/CREDITS.md lists every file.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.

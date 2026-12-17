@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/capture/demo_driver.gd" id="1_driver"]
+
+[node name="Capture" type="Node"]
+script = ExtResource("1_driver")
+
+[node name="Captions" type="CanvasLayer" parent="."]
+
+[node name="Caption" type="Label" parent="Captions"]
+offset_left = 24.0
+offset_top = 596.0
+offset_right = 1256.0
+offset_bottom = 646.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
