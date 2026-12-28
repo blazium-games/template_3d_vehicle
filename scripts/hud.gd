@@ -120,7 +120,8 @@ func _build_corners(root: Control) -> void:
 	hint.anchor_bottom = 1.0
 	hint.offset_left = 18
 	hint.offset_top = -40
-	hint.modulate.a = 0.85
+	hint.add_theme_color_override("font_outline_color", BASE)
+	hint.add_theme_constant_override("outline_size", 6)
 	root.add_child(hint)
 	var made: Label = _label("Made with Blazium", ACCENT)
 	made.anchor_left = 1.0
@@ -130,7 +131,8 @@ func _build_corners(root: Control) -> void:
 	made.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	made.offset_right = -18
 	made.offset_top = -40
-	made.modulate.a = 0.85
+	made.add_theme_color_override("font_outline_color", BASE)
+	made.add_theme_constant_override("outline_size", 6)
 	root.add_child(made)
 
 func _build_veil(root: Control) -> void:
